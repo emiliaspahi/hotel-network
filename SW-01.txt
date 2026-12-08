@@ -1,6 +1,6 @@
 Building configuration...
 
-Current configuration : 1459 bytes
+Current configuration : 1482 bytes
 !
 version 15.0
 no service timestamps log datetime msec
@@ -83,6 +83,7 @@ interface GigabitEthernet0/1
  switchport mode trunk
 !
 interface GigabitEthernet0/2
+ switchport mode trunk
 !
 interface Vlan1
  no ip address

@@ -1,18 +1,38 @@
 Building configuration...
 
-Current configuration : 978 bytes
+Current configuration : 1560 bytes
 !
 version 15.1
 no service timestamps log datetime msec
 no service timestamps debug datetime msec
 no service password-encryption
 !
-hostname RTR-01
+hostname dhcp-server
 !
 !
 !
 !
+ip dhcp excluded-address 10.0.10.1 10.0.10.10
+ip dhcp excluded-address 10.0.20.1 10.0.20.10
+ip dhcp excluded-address 10.0.30.1 10.0.30.10
+ip dhcp excluded-address 10.0.99.1 10.0.99.10
 !
+ip dhcp pool RECEPTION
+ network 10.0.10.0 255.255.255.0
+ default-router 10.0.10.1
+ dns-server 8.8.8.8
+ip dhcp pool GUEST
+ network 10.0.20.0 255.255.255.0
+ default-router 10.0.20.1
+ dns-server 8.8.8.8
+ip dhcp pool STAFF
+ network 10.0.30.0 255.255.255.0
+ default-router 10.0.30.1
+ dns-server 8.8.8.8
+ip dhcp pool IT
+ network 10.0.99.0 255.255.255.0
+ default-router 10.0.99.1
+ dns-server 8.8.8.8
 !
 !
 !
