@@ -1,13 +1,13 @@
 Building configuration...
 
-Current configuration : 1560 bytes
+Current configuration : 1698 bytes
 !
 version 15.1
 no service timestamps log datetime msec
 no service timestamps debug datetime msec
 no service password-encryption
 !
-hostname dhcp-server
+hostname RTR-01
 !
 !
 !
@@ -64,10 +64,10 @@ spanning-tree mode pvst
 !
 !
 interface GigabitEthernet0/0
- no ip address
+ ip address 10.0.50.1 255.255.255.0
+ ip access-group 10 out
  duplex auto
  speed auto
- shutdown
 !
 interface GigabitEthernet0/1
  no ip address
@@ -99,6 +99,9 @@ ip classless
 ip flow-export version 9
 !
 !
+access-list 10 permit 10.0.10.0 0.0.0.255
+access-list 10 permit 10.0.99.0 0.0.0.255
+access-list 10 deny any
 !
 !
 !
